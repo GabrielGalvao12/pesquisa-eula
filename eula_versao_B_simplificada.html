@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Termos de Uso — AppConnect</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue: #2563eb;
+    --blue-light: #eff6ff;
+    --green: #16a34a;
+    --green-light: #f0fdf4;
+    --red: #dc2626;
+    --red-light: #fef2f2;
+    --amber: #d97706;
+    --amber-light: #fffbeb;
+    --gray-900: #111827;
+    --gray-600: #4b5563;
+    --gray-400: #9ca3af;
+    --gray-100: #f3f4f6;
+    --gray-50: #f9fafb;
+    --border: #e5e7eb;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #f8fafc;
+    color: var(--gray-900);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .logo { font-size: 20px; font-weight: 700; color: var(--gray-900); }
+  .logo span { color: var(--blue); }
+
+  .badge-versao {
+    margin-left: auto;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid #bbf7d0;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .progress-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: var(--gray-100);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 99px;
+    width: 0%;
+    transition: width 0.4s;
+  }
+
+  .progress-text { font-size: 12px; color: var(--gray-400); white-space: nowrap; }
+
+  /* HERO */
+  .hero {
+    max-width: 720px;
+    margin: 40px auto 0;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  .hero-icon {
+    width: 64px; height: 64px;
+    background: var(--blue-light);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 20px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--gray-900);
+  }
+
+  .hero p {
+    color: var(--gray-600);
+    font-size: 15px;
+    max-width: 480px;
+    margin: 0 auto 12px;
+  }
+
+  .reading-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--amber-light);
+    color: var(--amber);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 36px;
+  }
+
+  /* CONTAINER */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px 120px;
+  }
+
+  /* SECTION */
+  .section {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    transition: box-shadow 0.2s;
+  }
+
+  .section:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .section-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .section-title { font-size: 16px; font-weight: 700; }
+  .section-sub { font-size: 12px; color: var(--gray-400); margin-top: 1px; }
+
+  /* GRID DE ITENS */
+  .items-grid {
+    display: grid;
+    gap: 10px;
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  .item-yes { background: var(--green-light); }
+  .item-no  { background: var(--red-light); }
+  .item-info { background: var(--blue-light); }
+  .item-warn { background: var(--amber-light); }
+
+  .item-icon {
+    font-size: 16px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .item-text { line-height: 1.5; color: var(--gray-900); }
+  .item-text strong { font-weight: 600; display: block; margin-bottom: 2px; }
+  .item-text span { font-size: 13px; color: var(--gray-600); }
+
+  /* TABELA SIMPLES */
+  .simple-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  .simple-table th {
+    background: var(--gray-50);
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    color: var(--gray-600);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .simple-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .simple-table tr:last-child td { border-bottom: none; }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .tag-sim { background: var(--green-light); color: var(--green); }
+  .tag-nao { background: var(--red-light); color: var(--red); }
+  .tag-parcial { background: var(--amber-light); color: var(--amber); }
+
+  /* DIVISOR */
+  .divider {
+    text-align: center;
+    font-size: 12px;
+    color: var(--gray-400);
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ACCEPT BAR */
+  .accept-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 100;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+  }
+
+  .accept-check-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--gray-600);
+  }
+
+  .accept-check-label input[type="checkbox"] {
+    width: 18px; height: 18px; cursor: pointer;
+    accent-color: var(--blue);
+  }
+
+  .timer-badge {
+    font-size: 12px;
+    color: var(--gray-400);
+    background: var(--gray-100);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn-accept {
+    margin-left: auto;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    padding: 11px 32px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+
+  .btn-accept:hover { background: #1d4ed8; transform: translateY(-1px); }
+
+  @media (max-width: 600px) {
+    .accept-bar { flex-wrap: wrap; padding: 12px 16px; }
+    .btn-accept { width: 100%; text-align: center; }
+    .hero { padding: 0 16px; }
+    .container { padding: 0 16px 140px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">App<span>Connect</span></div>
+  <div class="badge-versao">✦ Versão B — EULA Simplificada</div>
+</div>
+
+<!-- BARRA DE PROGRESSO -->
+<div class="progress-wrap">
+  <div class="progress-bar-bg">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+  <span class="progress-text" id="progress-text">0% lido</span>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-icon">📋</div>
+  <h1>O que você está concordando?</h1>
+  <p>Aqui estão os pontos mais importantes dos nossos Termos de Uso, em linguagem simples e direta. Leva menos de 2 minutos.</p>
+  <div class="reading-time">⏱ Leitura estimada: 2 minutos</div>
+</div>
+
+<!-- CONTEÚDO -->
+<div class="container">
+
+  <!-- SEÇÃO 1: SEUS DADOS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#eff6ff;">📊</div>
+      <div>
+        <div class="section-title">Quais dados coletamos</div>
+        <div class="section-sub">Transparência sobre o que sabemos sobre você</div>
+      </div>
+    </div>
+    <div class="items-grid">
+      <div class="item item-info">
+        <span class="item-icon">📧</span>
+        <div class="item-text">
+          <strong>Dados de identificação</strong>
+          <span>Nome, e-mail, telefone e data de nascimento — para criar e gerenciar sua conta.</span>
+        </div>
+      </div>
+      <div class="item item-info">
+        <span class="item-icon">📍</span>
+        <div class="item-text">
+          <strong>Sua localização</strong>
+          <span>Coletamos sua localização em tempo real, mesmo quando o app está em segundo plano, para oferecer serviços baseados em localização.</span>
+        </div>
+      </div>
+      <div class="item item-info">
+        <span class="item-icon">📱</span>
+        <div class="item-text">
+          <strong>Dados do seu celular</strong>
+          <span>Modelo, sistema operacional e identificadores únicos do dispositivo (como IMEI).</span>
+        </div>
+      </div>
+      <div class="item item-info">
+        <span class="item-icon">🖱️</span>
+        <div class="item-text">
+          <strong>Como você usa o app</strong>
+          <span>Funcionalidades acessadas, tempo de uso, cliques e padrões de navegação dentro do aplicativo.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 2: COMPARTILHAMENTO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#fef2f2;">🤝</div>
+      <div>
+        <div class="section-title">Compartilhamos seus dados?</div>
+        <div class="section-sub">Saiba com quem seus dados podem ser compartilhados</div>
+      </div>
+    </div>
+
+    <div class="items-grid">
+      <div class="item item-yes">
+        <span class="item-icon">✅</span>
+        <div class="item-text">
+          <strong>Sim — com parceiros de publicidade</strong>
+          <span>Seus dados comportamentais são compartilhados com empresas parceiras para exibir anúncios personalizados para você dentro e fora do app.</span>
+        </div>
+      </div>
+      <div class="item item-yes">
+        <span class="item-icon">✅</span>
+        <div class="item-text">
+          <strong>Sim — com empresas de análise de dados</strong>
+          <span>Parceiros que nos ajudam a entender como o app é usado e melhorar a experiência.</span>
+        </div>
+      </div>
+      <div class="item item-no">
+        <span class="item-icon">❌</span>
+        <div class="item-text">
+          <strong>Não vendemos seus dados</strong>
+          <span>O compartilhamento com parceiros não é considerado venda de dados pessoais pela lei brasileira (LGPD).</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 3: PUBLICIDADE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#fffbeb;">📢</div>
+      <div>
+        <div class="section-title">Publicidade personalizada</div>
+        <div class="section-sub">Como os anúncios funcionam no app</div>
+      </div>
+    </div>
+    <div class="items-grid">
+      <div class="item item-warn">
+        <span class="item-icon">📣</span>
+        <div class="item-text">
+          <strong>Você verá anúncios baseados no seu perfil</strong>
+          <span>Usamos seus dados de uso e localização para mostrar publicidade personalizada de acordo com seus interesses.</span>
+        </div>
+      </div>
+      <div class="item item-info">
+        <span class="item-icon">⚙️</span>
+        <div class="item-text">
+          <strong>Você pode desativar os anúncios personalizados</strong>
+          <span>Acesse Configurações → Privacidade → Anúncios. Mas você ainda verá anúncios genéricos.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 4: CANCELAMENTO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#f0fdf4;">🚪</div>
+      <div>
+        <div class="section-title">Cancelamento da conta</div>
+        <div class="section-sub">O que acontece se você quiser sair</div>
+      </div>
+    </div>
+
+    <table class="simple-table">
+      <thead>
+        <tr>
+          <th>O que</th>
+          <th>Como</th>
+          <th>Prazo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cancelar sua conta</strong></td>
+          <td>Configurações → Conta → Encerrar conta</td>
+          <td>Efeito em até 7 dias úteis</td>
+        </tr>
+        <tr>
+          <td><strong>Pedir exclusão dos dados</strong></td>
+          <td>privacidade@appconnect.com</td>
+          <td>Até 30 dias úteis</td>
+        </tr>
+        <tr>
+          <td><strong>Dados mantidos mesmo após cancelamento</strong></td>
+          <td>Por obrigação legal (auditorias, fraudes)</td>
+          <td>Até 10 anos</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="item item-warn" style="margin-top:12px;">
+      <span class="item-icon">⚠️</span>
+      <div class="item-text">
+        <strong>Atenção</strong>
+        <span>Cancelar sua conta não apaga imediatamente todos os seus dados. Eles podem ser mantidos por até 10 anos para fins legais.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 5: RESUMÃO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#f3f4f6;">✅</div>
+      <div>
+        <div class="section-title">Resumo rápido — o que você está aceitando</div>
+        <div class="section-sub">Os pontos mais importantes em uma só olhada</div>
+      </div>
+    </div>
+
+    <table class="simple-table">
+      <thead>
+        <tr>
+          <th>Ponto</th>
+          <th>Resposta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>O app coleta sua localização?</td>
+          <td><span class="tag tag-sim">Sim</span></td>
+        </tr>
+        <tr>
+          <td>Seus dados são compartilhados com terceiros?</td>
+          <td><span class="tag tag-sim">Sim — parceiros</span></td>
+        </tr>
+        <tr>
+          <td>Você verá publicidade personalizada?</td>
+          <td><span class="tag tag-sim">Sim</span></td>
+        </tr>
+        <tr>
+          <td>Pode desativar a publicidade personalizada?</td>
+          <td><span class="tag tag-sim">Sim — nas config.</span></td>
+        </tr>
+        <tr>
+          <td>Pode cancelar a conta a qualquer momento?</td>
+          <td><span class="tag tag-sim">Sim</span></td>
+        </tr>
+        <tr>
+          <td>Dados são deletados imediatamente ao cancelar?</td>
+          <td><span class="tag tag-nao">Não — até 10 anos</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ACCEPT BAR -->
+<div class="accept-bar">
+  <label class="accept-check-label">
+    <input type="checkbox" id="check-accept">
+    Li e entendi os termos de uso
+  </label>
+  <div class="timer-badge">⏱ <span id="elapsed">00:00</span></div>
+  <button class="btn-accept" onclick="aceitar()">Concordar e continuar →</button>
+</div>
+
+<script>
+  // Timer
+  let seconds = 0;
+  const timerEl = document.getElementById('elapsed');
+  setInterval(() => {
+    seconds++;
+    const m = String(Math.floor(seconds/60)).padStart(2,'0');
+    const s = String(seconds%60).padStart(2,'0');
+    timerEl.textContent = m + ':' + s;
+  }, 1000);
+
+  // Barra de progresso de leitura
+  const fill = document.getElementById('progress-fill');
+  const progressText = document.getElementById('progress-text');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = Math.round((scrollTop / docH) * 100);
+    fill.style.width = pct + '%';
+    progressText.textContent = pct + '% lido';
+  });
+
+  function aceitar() {
+    const cb = document.getElementById('check-accept');
+    if (!cb.checked) {
+      alert('Marque a caixa para confirmar que leu os termos.');
+      return;
+    }
+    const t = timerEl.textContent;
+    alert('✓ Aceito registrado!\n\nTempo de leitura: ' + t + '\n\nAnote este tempo — você precisará informar no questionário.');
+  }
+</script>
+</body>
+</html>
